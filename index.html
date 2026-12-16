@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasonal Cost Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>Seasonal Cost Simulator</h1>
+    <p>Compare Owned Servers vs Azure Cloud for Seasonal E-commerce Traffic</p>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Simulation Inputs</h2>
+
+        <div class="form-grid">
+            <label>
+                Monthly Base Requests
+                <input type="number" id="requests" value="1000000" min="1">
+            </label>
+
+            <label>
+                Peak Month
+                <select id="peakMonth">
+                    <option value="0">January</option>
+                    <option value="1">February</option>
+                    <option value="2">March</option>
+                    <option value="3">April</option>
+                    <option value="4">May</option>
+                    <option value="5">June</option>
+                    <option value="6">July</option>
+                    <option value="7">August</option>
+                    <option value="8">September</option>
+                    <option value="9">October</option>
+                    <option value="10" selected>November</option>
+                    <option value="11">December</option>
+                </select>
+            </label>
+
+            <label>
+                Peak Duration (Days)
+                <input type="number" id="peakDays" value="14" min="1" max="31">
+            </label>
+
+            <label>
+                Traffic Increase During Peak (x)
+                <input type="number" id="multiplier" value="5" min="1" step="0.5">
+            </label>
+
+            <label>
+                Capacity per Owned Server (Requests/Month)
+                <input type="number" id="capacity" value="500000" min="1">
+            </label>
+
+            <label>
+                Monthly Cost per Owned Server (₹)
+                <input type="number" id="serverCost" value="15000" min="0">
+            </label>
+
+            <label>
+                Azure Cost per Million Requests (₹)
+                <input type="number" id="cloudRate" value="2500" min="0">
+            </label>
+
+            <label>
+                Azure Monthly Base Cost (₹)
+                <input type="number" id="cloudBase" value="500" min="0">
+            </label>
+        </div>
+
+        <button id="simulateBtn">Run Simulation</button>
+        <p id="status">Ready to simulate.</p>
+    </section>
+
+    <section id="results" hidden>
+        <h2>Annual Cost Comparison</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Owned Servers</h3>
+                <p id="ownedTotal">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>Azure Cloud</h3>
+                <p id="cloudTotal">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>Annual Savings</h3>
+                <p id="savings">₹0</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Monthly Cost Chart</h2>
+            <canvas id="costChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h2>Monthly Cost Details</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Requests</th>
+                            <th>Servers</th>
+                            <th>Owned Cost</th>
+                            <th>Azure Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Simulation Result</h2>
+            <p id="verdict"></p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Seasonal Cost Simulator | Cloud Computing Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
